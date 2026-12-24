@@ -1,0 +1,22 @@
+Créditos das 12 músicas reais pré-instaladas em public/musicas/ (a trilha muda automaticamente a cada prêmio!):
+
+Trilhas da Cerimônia (CC-BY 4.0 — Kevin MacLeod / incompetech.com):
+1.  gala-tapete-vermelho.mp3  — "Jazz Brunch"
+2.  bossa-antigua.mp3         — "Bossa Antigua"
+3.  sneaky-snitch.mp3         — "Sneaky Snitch"
+4.  funkorama.mp3             — "Funkorama"
+5.  carefree.mp3              — "Carefree"
+6.  george-street-shuffle.mp3 — "George Street Shuffle"
+7.  lobby-time.mp3            — "Lobby Time"
+8.  jingle-bells-calm.mp3     — "Jingle Bells (Calm)"
+9.  fanfare-for-space.mp3     — "Fanfare for Space"
+10. natal-orquestra.mp3       — "We Wish You a Merry Christmas"
+11. orquestra-discurso.mp3    — "The Curtain Rises"
+
+Fanfarra Oficial de Revelação (Domínio Público — Wikimedia Commons):
+12. fanfarra-oscar.mp3        — "Ceremonial Fanfare" (United States Air Force Heritage of America Band)
+
+Licença Creative Commons Attribution 4.0: http://creativecommons.org/licenses/by/4.0/
+
+Dica: Você pode substituir qualquer faixa diretamente pela aba "DJ & Músicas Reais" no Painel do Organizador
+ou trocando os arquivos .mp3 nesta pasta antes de publicar no GitHub!
