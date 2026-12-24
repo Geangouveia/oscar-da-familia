@@ -169,8 +169,8 @@ export const PARTICIPANTS: Participant[] = [
   {
     id: 'laninha',
     name: 'Laninha',
-    photo: './fotos/laninha.jpg?v=2',
-    photoPosition: '48% 24%',
+    photo: './fotos/laninha.jpg?v=10',
+    photoPosition: '45% 32%',
     initials: 'LA',
     accentFrom: '#4A2B68',
     accentTo: '#E6C66A',
