@@ -202,6 +202,15 @@ export const PARTICIPANTS: Participant[] = [
     accentFrom: '#1D3A7A',
     accentTo: '#D4AF37',
   },
+  {
+    id: 'edrizio',
+    name: 'Edrizio',
+    photo: './fotos/edrizio.jpg?v=9',
+    photoPosition: '38% 18%',
+    initials: 'ED',
+    accentFrom: '#2F4858',
+    accentTo: '#D4AF37',
+  },
 ]
 
 /**
