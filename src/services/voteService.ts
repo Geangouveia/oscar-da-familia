@@ -31,6 +31,7 @@ export const DEFAULT_VOTING_SCHEDULE: VotingSchedule = {
 export interface NomineeTally {
   nomineeId: string
   votes: number
+  voterIds: string[]
 }
 
 export interface OrganizerResultsResponse {
@@ -525,22 +526,28 @@ export async function fetchOrganizerResults(pin: string): Promise<OrganizerResul
       return { ok: false, error: 'PIN inválido.', totalVotes: 0, tally: {} }
     }
     const db = readLocalDb()
-    const countsByCategory: Record<string, Record<string, number>> = {}
+    const votersByCategory: Record<string, Record<string, string[]>> = {}
     let totalVotes = 0
 
-    for (const voterVotes of Object.values(db.votes)) {
+    for (const [voterId, voterVotes] of Object.entries(db.votes)) {
       for (const [categoryId, nomineeId] of Object.entries(voterVotes)) {
         totalVotes++
-        if (!countsByCategory[categoryId]) countsByCategory[categoryId] = {}
-        countsByCategory[categoryId][nomineeId] =
-          (countsByCategory[categoryId][nomineeId] || 0) + 1
+        if (!votersByCategory[categoryId]) votersByCategory[categoryId] = {}
+        if (!votersByCategory[categoryId][nomineeId]) {
+          votersByCategory[categoryId][nomineeId] = []
+        }
+        votersByCategory[categoryId][nomineeId].push(voterId)
       }
     }
 
     const tally: Record<string, NomineeTally[]> = {}
-    for (const [categoryId, nomineeMap] of Object.entries(countsByCategory)) {
+    for (const [categoryId, nomineeMap] of Object.entries(votersByCategory)) {
       tally[categoryId] = Object.entries(nomineeMap)
-        .map(([nomineeId, votes]) => ({ nomineeId, votes }))
+        .map(([nomineeId, voterIds]) => ({
+          nomineeId,
+          votes: voterIds.length,
+          voterIds: [...voterIds].sort(),
+        }))
         .sort((a, b) => b.votes - a.votes || a.nomineeId.localeCompare(b.nomineeId))
     }
 
@@ -560,10 +567,20 @@ export async function fetchOrganizerResults(pin: string): Promise<OrganizerResul
     }
   }
 
+  const rawTally = (data.tally as Record<string, Partial<NomineeTally>[]>) || {}
+  const normalizedTally: Record<string, NomineeTally[]> = {}
+  for (const [catId, list] of Object.entries(rawTally)) {
+    normalizedTally[catId] = (list || []).map((item) => ({
+      nomineeId: item.nomineeId || '',
+      votes: Number(item.votes || 0),
+      voterIds: Array.isArray(item.voterIds) ? item.voterIds : [],
+    }))
+  }
+
   return {
     ok: true,
     totalVotes: Number(data.totalVotes || 0),
-    tally: (data.tally as Record<string, NomineeTally[]>) || {},
+    tally: normalizedTally,
   }
 }
 

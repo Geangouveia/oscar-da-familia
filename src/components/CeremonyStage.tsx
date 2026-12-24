@@ -876,10 +876,43 @@ export function CeremonyStage({ pin, couples, liveSignal, onBack }: CeremonyStag
                             </h2>
 
                             {showVoteCounts && (
-                              <p className="mt-2 rounded-full border border-[#D4AF37]/30 bg-white/5 px-4 py-1 text-xs sm:text-sm text-[#E9D59B]">
-                                {win.votes} voto{win.votes === 1 ? '' : 's'} ({pct}% da
-                                família)
-                              </p>
+                              <div className="mt-3 flex flex-col items-center gap-2.5 max-w-md">
+                                <p className="rounded-full border border-[#D4AF37]/30 bg-white/5 px-4 py-1 text-xs sm:text-sm text-[#E9D59B]">
+                                  {win.votes} voto{win.votes === 1 ? '' : 's'} ({pct}% da
+                                  família)
+                                </p>
+
+                                {win.voterIds.length > 0 && (
+                                  <div className="flex flex-col items-center gap-1.5">
+                                    <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B5A796]">
+                                      👀 Quem votou:
+                                    </span>
+                                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                                      {win.voterIds.map((vid) => {
+                                        const voterPerson = getParticipantById(vid)
+                                        if (!voterPerson) return null
+                                        return (
+                                          <span
+                                            key={vid}
+                                            className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#1B1520]/90 pl-1 pr-2.5 py-0.5 text-xs font-medium text-[#FBF2D5] shadow-sm"
+                                          >
+                                            <img
+                                              src={voterPerson.photo}
+                                              alt={voterPerson.name}
+                                              style={{
+                                                objectPosition:
+                                                  voterPerson.photoPosition || '50% 20%',
+                                              }}
+                                              className="h-5 w-5 rounded-full object-cover border border-[#D4AF37]/60"
+                                            />
+                                            <span>{voterPerson.name}</span>
+                                          </span>
+                                        )
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </div>
                         )
@@ -958,18 +991,28 @@ export function CeremonyStage({ pin, couples, liveSignal, onBack }: CeremonyStag
                               ? Math.round((item.votes / totalCategoryVotes) * 100)
                               : 0
                           const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'
+                          const voterNames = item.voterIds
+                            .map((vid) => getParticipantById(vid)?.name)
+                            .filter(Boolean)
                           return (
                             <div
                               key={item.nomineeId}
-                              className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] px-3.5 py-2 text-sm"
+                              className="rounded-xl bg-white/[0.04] px-3.5 py-2.5 text-sm"
                             >
-                              <span className="font-semibold text-[#FBF7EE]">
-                                {medal}{' '}
-                                {resolveNomineeName(currentCategory.kind, item.nomineeId)}
-                              </span>
-                              <span className="text-xs text-[#E9D59B]">
-                                {item.votes} voto{item.votes === 1 ? '' : 's'} ({pct}%)
-                              </span>
+                              <div className="flex items-center justify-between gap-3">
+                                <span className="font-semibold text-[#FBF7EE]">
+                                  {medal}{' '}
+                                  {resolveNomineeName(currentCategory.kind, item.nomineeId)}
+                                </span>
+                                <span className="text-xs text-[#E9D59B]">
+                                  {item.votes} voto{item.votes === 1 ? '' : 's'} ({pct}%)
+                                </span>
+                              </div>
+                              {voterNames.length > 0 && (
+                                <p className="mt-1 text-[11px] text-[#B5A796]">
+                                  👀 Votaram: {voterNames.join(', ')}
+                                </p>
+                              )}
                             </div>
                           )
                         })}

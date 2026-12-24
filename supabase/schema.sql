@@ -402,7 +402,8 @@ begin
     select
       category_id,
       nominee_id,
-      count(*)::int as vote_count
+      count(*)::int as vote_count,
+      jsonb_agg(voter_id order by voter_id) as voter_ids
     from public.votes
     group by category_id, nominee_id
   ),
@@ -410,7 +411,11 @@ begin
     select
       category_id,
       jsonb_agg(
-        jsonb_build_object('nomineeId', nominee_id, 'votes', vote_count)
+        jsonb_build_object(
+          'nomineeId', nominee_id,
+          'votes', vote_count,
+          'voterIds', voter_ids
+        )
         order by vote_count desc, nominee_id asc
       ) as nominees
     from grouped

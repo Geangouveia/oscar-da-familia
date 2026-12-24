@@ -245,11 +245,11 @@ export function VotingBooth({
           <div className="mt-5 rounded-2xl border border-[#D4AF37]/25 bg-[#120F14] p-3.5 text-xs text-[#A89B8B]">
             <p className="flex items-center justify-center gap-1.5 font-medium text-[#E9D59B]">
               <Lock className="h-3.5 w-3.5 text-[#D4AF37]" />
-              Sigilo absoluto garantido
+              Sigilo até a hora do Telão
             </p>
             <p className="mt-1">
-              Ninguém consegue ver em quem você votou — apenas a contagem final na hora da
-              cerimônia.
+              Seus votos ficam guardados em segredo na urna e só são revelados na grande
+              cerimônia!
             </p>
           </div>
 
